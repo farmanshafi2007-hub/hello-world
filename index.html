@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ridgeway Trail &amp; Running Club — Run Together. Explore Together.</title>
+  <meta name="description"
+    content="Run Together. Explore Together. Join our running community of 70+ athletes for early-morning trail runs and weekend mountain treks, guided by experienced club coaches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Editorial Alpine Color System */
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F0EA;
+      --surface-sage: #EDF3EF;
+      --ink: #101814;
+      --ink-secondary: #2B3631;
+      --ink-muted: #5B6761;
+      --border: rgba(16, 24, 20, 0.085);
+      --border-strong: rgba(16, 24, 20, 0.16);
+      --forest: #174D36;
+      --forest-hover: #0F3625;
+      --forest-soft: rgba(23, 77, 54, 0.085);
+      --terracotta: #B85225;
+      --amber: #E8B15E;
+      --danger: #B42318;
+      --danger-hover: #912018;
+      --danger-bg: #FDF5F3;
+      --danger-border: #E8C0B4;
+      --success-bg: #EFF7F2;
+      --success-border: #B5DAC4;
+      --success-ink: #13442D;
+      --dark-bg: #0A110E;
+      --dark-bar: #101A16;
+      --dark-border: rgba(255, 255, 255, 0.1);
+
+      /* Elevation & Shadows */
+      --shadow-sm: 0 1px 2px rgba(16, 24, 20, 0.04), 0 6px 16px -6px rgba(16, 24, 20, 0.06);
+      --shadow-md: 0 6px 20px -6px rgba(16, 24, 20, 0.08), 0 22px 48px -20px rgba(16, 24, 20, 0.12);
+      --shadow-lg: 0 18px 44px -14px rgba(16, 24, 20, 0.22), 0 36px 72px -24px rgba(16, 24, 20, 0.18);
+
+      /* Typography */
+      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+      /* Calculated Spacing Scale (8pt harmonic grid) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --container-max: 1120px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    .font-display {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    h3,
+    h4,
+    p {
+      margin: 0;
+    }
+
+    .font-display em,
+    h1 em,
+    h2 em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .page-banner h1 em {
+      color: var(--amber);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container-max) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .scroll-section {
+      scroll-margin-top: 76px;
+    }
+
+    /* Scroll Progress Indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(90deg, var(--forest) 0%, var(--amber) 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Vector Icons */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .ico-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    .ico-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.24s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s var(--ease-out), color 0.2s ease;
+    }
+
+    .btn .ico-arrow,
+    .btn .ico-arrow-left {
+      transition: transform 0.24s var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+    }
+
+    .btn:hover:not(:disabled) .ico-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn:hover:not(:disabled) .ico-arrow-left {
+      transform: translateX(-3px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 8px 22px -8px rgba(23, 77, 54, 0.55);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      transform: translateX(-115%);
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--forest-hover);
+      box-shadow: 0 12px 28px -8px rgba(23, 77, 54, 0.68);
+    }
+
+    .btn-primary:hover:not(:disabled)::after {
+      transform: translateX(115%);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-glass:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.48);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: rgba(16, 24, 20, 0.28);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 8px 15px;
+      font-size: 12.5px;
+    }
+
+    /* Header & Menu (Clean, No Register Button) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 4px 24px -10px rgba(16, 24, 20, 0.08);
+    }
+
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, var(--forest) 0%, #0D3222 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px -5px rgba(23, 77, 54, 0.5);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 27px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: none;
+      background: transparent;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nav-item svg {
+      opacity: 0.72;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--ink);
+      background: rgba(16, 24, 20, 0.045);
+    }
+
+    .nav-item:hover svg {
+      opacity: 1;
+    }
+
+    .nav-item.active {
+      color: var(--forest);
+      background: var(--forest-soft);
+      font-weight: 600;
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+      color: var(--forest);
+    }
+
+    /* "Other" Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-btn .ico-chevron {
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .nav-dropdown.open .nav-dropdown-btn .ico-chevron {
+      transform: rotate(180deg);
+    }
+
+    .nav-dropdown.open .nav-dropdown-btn {
+      background: rgba(16, 24, 20, 0.06);
+      color: var(--ink);
+    }
+
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 284px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.22s var(--ease-out);
+      z-index: 60;
+    }
+
+    .nav-dropdown.open .dropdown-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .dropdown-link {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      transition: background-color 0.16s ease;
+    }
+
+    .dropdown-link:hover {
+      background: var(--surface-soft);
+    }
+
+    .dropdown-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dropdown-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dropdown-desc {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 8px;
+    }
+
+    .mobile-menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.98);
+      padding: 14px var(--gutter) 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: drawerSlide 0.25s var(--ease-out);
+    }
+
+    @keyframes drawerSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mobile-group-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 10px 8px 4px;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-menu-btn,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ================= HERO WITH FULL-FIT GROUP PHOTO WALLPAPER + APPLE GLOW TEXT ================= */
+    .hero {
+      position: relative;
+      background: var(--dark-bg);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--dark-bg);
+    }
+
+    .hero-media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 76svh;
+      overflow: hidden;
+      background: #0B1410;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 46% 42%;
+      animation: heroBreath 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes heroBreath {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.035);
+      }
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(10, 17, 14, 0.14) 0%,
+          rgba(10, 17, 14, 0.04) 42%,
+          rgba(10, 17, 14, 0.68) 78%,
+          rgba(10, 17, 14, 1) 100%);
+      pointer-events: none;
+    }
+
+    /* Desktop overlay docks text softly in the lower foreground leaving all faces above clear */
+    @media (min-width: 900px) {
+      .hero-stage {
+        min-height: clamp(600px, calc(100svh - 70px), 840px);
+        justify-content: flex-end;
+      }
+
+      .hero-media-wrap {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        max-height: none;
+        height: 100%;
+      }
+
+      .hero-bg {
+        object-position: 46% 36%;
+      }
+
+      .hero-scrim {
+        background: linear-gradient(to bottom,
+            rgba(10, 17, 14, 0.18) 0%,
+            rgba(10, 17, 14, 0.05) 36%,
+            rgba(10, 17, 14, 0.72) 68%,
+            rgba(10, 17, 14, 0.96) 100%);
+      }
+    }
+
+    .hero-content-band {
+      position: relative;
+      z-index: 2;
+      padding: 28px 0 48px;
+      background: transparent;
+    }
+
+    @media (min-width: 900px) {
+      .hero-content-band {
+        padding: 40px 0 56px;
+      }
+    }
+
+    .hero-text-inner {
+      position: relative;
+      max-width: 780px;
+    }
+
+    /* Ambient Apple-style subtle radial glow behind hero typography */
+    .hero-ambient-glow {
+      position: absolute;
+      left: -60px;
+      bottom: -30px;
+      width: 480px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(232, 177, 94, 0.2) 0%, rgba(23, 77, 54, 0.25) 45%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      z-index: -1;
+      animation: ambientPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientPulse {
+      0% {
+        opacity: 0.55;
+        transform: scale(0.96);
+      }
+
+      100% {
+        opacity: 0.95;
+        transform: scale(1.06);
+      }
+    }
+
+    /* Apple-style Animated Focus & Luminous Text */
+    .hero-title {
+      font-size: clamp(42px, 6.4vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.028em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(18px) scale(0.985);
+      animation: appleFocusIn 0.95s var(--ease-out) var(--d, 0ms) forwards;
+    }
+
+    .apple-glow-line {
+      display: inline-block;
+      background: linear-gradient(110deg,
+          #FFFFFF 0%,
+          #F6D79E 28%,
+          #FFFFFF 48%,
+          #E8B15E 70%,
+          #FFFFFF 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+      filter: drop-shadow(0 0 26px rgba(232, 177, 94, 0.32)) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+      animation: appleFocusIn 1.05s var(--ease-out) 220ms forwards, appleShimmer 6.5s ease-in-out 1.2s infinite;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+
+    @keyframes appleFocusIn {
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes appleShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .hero-copy {
+      margin: 18px 0 0;
+      max-width: 650px;
+      font-size: clamp(15px, 1.8vw, 17.5px);
+      color: rgba(240, 245, 242, 0.9);
+      line-height: 1.65;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(14px);
+      animation: appleFocusIn 0.95s var(--ease-out) 420ms forwards;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: appleFocusIn 0.85s var(--ease-out) 580ms forwards;
+    }
+
+    /* Clean Single Stat Ribbon (Only 70+ Athletes, Zero Unclaimed Stats) */
+    .kpi-strip {
+      background: var(--dark-bar);
+      border-top: 1px solid var(--dark-border);
+      padding: 20px 0;
+    }
+
+    .kpi-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 32px;
+    }
+
+    .kpi-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(232, 177, 94, 0.14);
+      border: 1px solid rgba(232, 177, 94, 0.28);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .kpi-unit {
+      font-size: 13px;
+      color: var(--amber);
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .kpi-label {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #B4C1BC;
+    }
+
+    .hero-pillars-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13px;
+      color: #D0DBD6;
+    }
+
+    .hero-pillar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-pillar-tag svg {
+      color: var(--amber);
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: var(--space-9) 0;
+      }
+    }
+
+    .section-white {
+      background: var(--surface);
+    }
+
+    .section-warm {
+      background: var(--bg);
+    }
+
+    .section-sand {
+      background: var(--surface-soft);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin: 0 0 10px;
+    }
+
+    .eyebrow-terracotta {
+      color: var(--terracotta);
+    }
+
+    .section-title {
+      font-size: clamp(36px, 4.8vw, 54px);
+      line-height: 1.04;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 14px 0 0;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    /* Live Beacon */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      border: 1px solid rgba(23, 77, 54, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1C8E59;
+      position: relative;
+    }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid #1C8E59;
+      animation: livePulse 2s ease-out infinite;
+    }
+
+    @keyframes livePulse {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    /* Tomorrow's Program — Strictly ONE Unified Box */
+    .program-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow 0.3s var(--ease-out);
+    }
+
+    .program-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .program-card-head {
+      padding: 18px 28px;
+      background: linear-gradient(90deg, var(--surface-sage) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .program-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .program-body {
+      padding: 32px 28px;
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Calculated Group Program / Activities Cards (Zero Cropping on Real Photos) */
+    .program-showcase-stack {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .feature-split-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+    }
+
+    .feature-split-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 860px) {
+      .feature-split-card {
+        grid-template-columns: 5fr 7fr;
+        align-items: stretch;
+      }
+
+      .feature-split-card.is-reversed {
+        grid-template-columns: 7fr 5fr;
+      }
+
+      .feature-split-card.is-reversed .feature-media {
+        order: 2;
+      }
+
+      .feature-split-card.is-reversed .feature-body {
+        order: 1;
+      }
+    }
+
+    .feature-media {
+      position: relative;
+      background: #17211C;
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .feature-media.ratio-4x3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    .feature-media.ratio-4x5 {
+      aspect-ratio: 4 / 5;
+      max-height: 440px;
+      width: 100%;
+    }
+
+    @media (min-width: 860px) {
+      .feature-media.ratio-4x3,
+      .feature-media.ratio-4x5 {
+        aspect-ratio: auto;
+        max-height: none;
+        height: 100%;
+        min-height: 360px;
+      }
+    }
+
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .feature-split-card:hover .feature-media img {
+      transform: scale(1.035);
+    }
+
+    .feature-body {
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .feature-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--forest);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.4vw, 40px);
+      line-height: 1.06;
+      color: var(--ink);
+    }
+
+    .feature-desc {
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+      max-width: 520px;
+    }
+
+    .feature-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* About & Coaches Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+      }
+    }
+
+    .pillars-grid {
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 640px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pillar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .pillar-text {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .coach-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #1A241F;
+      box-shadow: var(--shadow-md);
+    }
+
+    .coach-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .coach-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .coach-card-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 24px 24px;
+      background: linear-gradient(to top, rgba(10, 17, 14, 0.94) 0%, rgba(10, 17, 14, 0.62) 62%, transparent 100%);
+      color: #fff;
+    }
+
+    /* Trek Teaser + Separate Trek Photos Page */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 720px) {
+      .teaser-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #0D1713 0%, #174D36 100%);
+      color: #fff;
+      padding: 64px 0 54px;
+      border-bottom: 1px solid var(--dark-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 82% 24%, rgba(232, 177, 94, 0.16), transparent 48%);
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #B4C7BE;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--amber);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .trek-stats-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .trek-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #EBF1EE;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 4px 12px -4px rgba(23, 77, 54, 0.55);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .gallery-card {
+      padding: 0;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.22s ease, transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .gallery-card.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--forest);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #17211C;
+      width: 100%;
+    }
+
+    .gallery-card.is-wide .gallery-thumb {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-card.is-portrait .gallery-thumb {
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.035);
+    }
+
+    .gallery-zoom-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(10, 17, 14, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.86);
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-out);
+    }
+
+    .gallery-card:hover .gallery-zoom-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gallery-info {
+      padding: 20px 22px 22px;
+    }
+
+    .gallery-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 16, 14, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: lbFade 0.22s ease;
+    }
+
+    @keyframes lbFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .lightbox-panel {
+      width: 100%;
+      max-width: 960px;
+      background: #141D1A;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      overflow: hidden;
+      color: #fff;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      animation: lbZoom 0.28s var(--ease-out);
+    }
+
+    @keyframes lbZoom {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .lightbox-stage {
+      position: relative;
+      background: #0B110F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(11, 17, 15, 0.76);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #DCE5E0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .lightbox-foot {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Club Info & Dispatch Guide (No Fake Registration Form) */
+    .club-info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    @media (min-width: 860px) {
+      .club-info-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .info-card-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    /* About Developer Section (Made by Farman from ForgeSoftwares) */
+    .dev-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F1EA 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4.5vw, 48px);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .dev-card {
+        grid-template-columns: 5.5fr 6.5fr;
+      }
+    }
+
+    .dev-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dev-monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--forest) 0%, #0D2E20 100%);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 32px;
+      box-shadow: 0 12px 26px -10px rgba(23, 77, 54, 0.55);
+      flex-shrink: 0;
+    }
+
+    .dev-stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .dev-stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dev-pillar {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.24s var(--ease-out), border-color 0.2s ease, box-shadow 0.24s var(--ease-out);
+    }
+
+    .dev-pillar:hover {
+      transform: translateY(-2px);
+      border-color: rgba(23, 77, 54, 0.3);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dev-pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .dev-pillar-head svg {
+      color: var(--forest);
+    }
+
+    .dev-pillar p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark-bg);
+      color: #CBD5D0;
+      border-top: 1px solid var(--dark-border);
+      padding: 54px 0 34px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .footer-nav a,
+    .footer-nav button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: #B4C1BC;
+      transition: color 0.16s ease;
+    }
+
+    .footer-nav a:hover,
+    .footer-nav button:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #8CA098;
+    }
+
+    .forge-credit {
+      color: #DCE5E0;
+    }
+
+    .forge-credit strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .coach-hidden-link {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 6px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8CA098;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .coach-hidden-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Floating Scroll Top + Toast */
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 45;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s var(--ease-out), background-color 0.18s ease;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 100;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--dark-bg);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Form Controls & Alerts (Coach Console) */
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      background: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(23, 77, 54, 0.12);
+      outline: none;
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      border: 1px solid;
+      margin: 14px 0;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-ink);
+    }
+
+    /* Coach Admin View */
+    .coach-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coach-topbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .coach-main {
+      padding: 44px 0 72px;
+    }
+
+    .gate-card {
+      max-width: 520px;
+      margin: 28px auto;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .gate-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .composer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .composer-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .quick-dates {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .quick-date-btn {
+      padding: 7px 13px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .quick-date-btn.active {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .history-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .history-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-item.editing {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(23, 77, 54, 0.12);
+    }
+
+    .history-item-head {
+      padding: 14px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .history-item-body {
+      padding: 20px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .hero-word,
+      .apple-glow-line,
+      .hero-copy,
+      .hero-actions,
+      .reveal {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= PUBLIC WEBSITE SHELL ================= -->
+  <div id="public-view">
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="#home" id="brand-home-link" class="brand" data-route="home"
+          aria-label="Ridgeway Trail and Running Club Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+              <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Ridgeway</span>
+            <span class="brand-sub">Trail &amp; Running Club</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home" class="nav-item active" data-route="home">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Home</span>
+          </a>
+
+          <a href="#program" class="nav-item" data-route="program">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Program</span>
+          </a>
+
+          <a href="#trek-photos" class="nav-item" data-route="trek-photos">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+            <span>Trek Photos</span>
+          </a>
+
+          <a href="#activities" class="nav-item" data-route="activities">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span>Activities</span>
+          </a>
+
+          <a href="#about" class="nav-item" data-route="about">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>About</span>
+          </a>
+
+          <!-- "Other" Dropdown Menu -->
+          <div id="other-dropdown" class="nav-dropdown">
+            <button type="button" id="other-dropdown-btn" class="nav-item nav-dropdown-btn" aria-expanded="false"
+              aria-haspopup="true">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+              <span>Other</span>
+              <svg class="ico ico-sm ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="dropdown-panel" role="menu" aria-label="Other club sections">
+              <a href="#developer" class="dropdown-link" data-route="developer" role="menuitem">
+                <span class="dropdown-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="dropdown-title">About Developer</span>
+                  <span class="dropdown-desc">Made by Farman &middot; ForgeSoftwares</span>
+                </span>
+              </a>
+
+              <a href="#club-info" class="dropdown-link" data-route="club-info" role="menuitem">
+                <span class="dropdown-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="dropdown-title">Club Info</span>
+                  <span class="dropdown-desc">How programs &amp; routes are shared</span>
+                </span>
+              </a>
+
+              <div class="dropdown-divider"></div>
+
+              <button type="button" id="dropdown-coach-btn" class="dropdown-link" role="menuitem">
+                <span class="dropdown-ico" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="dropdown-title">Coach Portal</span>
+                  <span class="dropdown-desc">Authorized dispatch publisher console</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <svg id="mobile-ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="mobile-ico-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <span class="mobile-group-label">Menu</span>
+        <a href="#home" class="mobile-nav-link" data-route="home">Home</a>
+        <a href="#program" class="mobile-nav-link" data-route="program">Tomorrow's Program</a>
+        <a href="#trek-photos" class="mobile-nav-link" data-route="trek-photos">Trek Photos</a>
+        <a href="#activities" class="mobile-nav-link" data-route="activities">Activities</a>
+        <a href="#about" class="mobile-nav-link" data-route="about">About Club</a>
+
+        <span class="mobile-group-label">Other</span>
+        <a href="#developer" class="mobile-nav-link" data-route="developer">About Developer</a>
+        <a href="#club-info" class="mobile-nav-link" data-route="club-info">Club Info</a>
+        <button type="button" id="mobile-coach-btn" class="mobile-nav-link">Coach Portal</button>
+      </div>
+    </header>
+
+    <!-- ================= MAIN HOME PAGE VIEW ================= -->
+    <main id="home-page">
+      <!-- HERO WITH FULL GROUP PHOTO WALLPAPER & APPLE GLOW ANIMATION -->
+      <section id="home" class="hero scroll-section">
+        <div class="hero-stage">
+          <div class="hero-media-wrap">
+            <img class="hero-bg safe-img" src="./assets/images/club-group-photo.jpg"
+              alt="Ridgeway Trail and Running Club full group portrait in matching yellow and white jerseys"
+              data-fallback="Ridgeway Group Photo" />
+            <div class="hero-scrim" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-content-band">
+            <div class="container">
+              <div class="hero-text-inner">
+                <div class="hero-ambient-glow" aria-hidden="true"></div>
+                <h1 class="hero-title">
+                  <span class="hero-word" style="--d: 40ms;">Run</span>
+                  <span class="hero-word" style="--d: 120ms;">Together.</span>
+                  <span class="apple-glow-line">Explore Together.</span>
+                </h1>
+                <p class="hero-copy">
+                  Join our running community for early-morning trail runs and weekend mountain treks, guided by
+                  experienced club coaches. Stay updated with upcoming programs, routes, timings, and everything you
+                  need for your next adventure.
+                </p>
+                <div class="hero-actions">
+                  <a href="#program" class="btn btn-primary" data-route="program">
+                    <span>View Tomorrow's Program</span>
+                    <svg class="ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <polyline points="19 12 12 19 5 12" />
+                    </svg>
+                  </a>
+                  <a href="#trek-photos" class="btn btn-glass" data-route="trek-photos">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                      <circle cx="12" cy="13" r="3" />
+                    </svg>
+                    <span>Explore Trek Photos</span>
+                    <svg class="ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLEAN STAT RIBBON (ONLY 70+ ATHLETES) -->
+        <div class="kpi-strip">
+          <div class="container kpi-bar-inner">
+            <div class="kpi-highlight reveal">
+              <span class="kpi-icon" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <div>
+                <div class="font-mono"><span class="kpi-val" data-count="70" data-suffix="+">70+</span><span
+                    class="kpi-unit">Athletes</span></div>
+                <p class="kpi-label">Active runners &amp; weekend trekkers</p>
+              </div>
+            </div>
+
+            <div class="hero-pillars-inline reveal" style="--reveal-delay: 100ms;">
+              <span class="hero-pillar-tag">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Early-Morning Trail Runs</span>
+              </span>
+              <span class="hero-pillar-tag">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Weekend Mountain Treks</span>
+              </span>
+              <span class="hero-pillar-tag">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Coach-Guided Briefings</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOMORROW'S PROGRAM — ONE SINGLE BOX -->
+      <section id="program" class="section section-white scroll-section" aria-labelledby="program-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow eyebrow-terracotta">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Live Program Board</span>
+              </p>
+              <h2 id="program-heading" class="section-title">Tomorrow's <em>Program</em></h2>
+              <p class="section-lead">
+                Official outing route, timing, and gear updates posted directly by our club coaches.
+              </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+              <span class="live-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Live Sync</span>
+              </span>
+              <span id="program-status-date" class="font-mono" style="font-size:13px;color:var(--ink-muted);"></span>
+            </div>
+          </div>
+
+          <!-- Strictly one clean box -->
+          <div id="program-container" class="reveal">
+            <div class="card-box" style="text-align:center;color:var(--ink-muted);font-size:14px;">
+              Loading tomorrow's program...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP PROGRAMS & REAL TRAIL ACTIVITIES (PRO ALIGNED LAYOUT) -->
+      <section id="activities" class="section section-warm scroll-section" aria-labelledby="activities-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+                <span>Group Sessions</span>
+              </p>
+              <h2 id="activities-heading" class="section-title">Group Programs &amp; <em>Activities</em></h2>
+              <p class="section-lead">
+                Structured group mornings and mountain treks led together as one community.
+              </p>
+            </div>
+          </div>
+
+          <div class="program-showcase-stack">
+            <!-- Feature 1: Real Meadow Briefing Circle (4:3 aligned) -->
+            <article class="feature-split-card reveal">
+              <div class="feature-media ratio-4x3">
+                <img class="safe-img" src="./assets/images/trek-meadow-circle.jpg"
+                  alt="Club runners and trekkers gathered in a mountain meadow circle for a group briefing"
+                  style="object-position: center 45%;" data-fallback="Weekend Mountain Treks" />
+              </div>
+              <div class="feature-body">
+                <span class="feature-num">01 &middot; Group Trekking</span>
+                <h3 class="feature-title">Weekend Mountain Treks</h3>
+                <p class="feature-desc">
+                  Guided group mountain ascents and meadow rest circles where our experienced coaches keep the entire
+                  pack aligned on pace, safety, and route checkpoints.
+                </p>
+                <p class="feature-sub">
+                  Exact start times, meeting points, and weather reminders are published straight to Tomorrow's Program
+                  ahead of each session.
+                </p>
+                <div class="feature-tags">
+                  <span class="tag-chip">Coach-Guided</span>
+                  <span class="tag-chip">Group Checkpoints</span>
+                  <span class="tag-chip">All-Pace Support</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 2: Real Twin-Pine Crew (4:5 balanced portrait framing so all 5 trekkers fit cleanly) -->
+            <article class="feature-split-card is-reversed reveal">
+              <div class="feature-media ratio-4x5">
+                <img class="safe-img" src="./assets/images/trek-pine-crew.jpg"
+                  alt="Five club trekkers with trekking poles along a pine forest mountain ridge"
+                  style="object-position: center 58%;" data-fallback="Morning Trail Runs" />
+              </div>
+              <div class="feature-body">
+                <span class="feature-num">02 &middot; Trail &amp; Conditioning</span>
+                <h3 class="feature-title">Early-Morning Trail Runs</h3>
+                <p class="feature-desc">
+                  Consistent sunrise runs through pine ridges and forest trails built for endurance, steady climb form,
+                  and community accountability.
+                </p>
+                <p class="feature-sub">
+                  Whether preparing for longer mountain hikes or building daily aerobic consistency, everyone starts and
+                  finishes together.
+                </p>
+                <div class="feature-tags">
+                  <span class="tag-chip">Early-Morning Start</span>
+                  <span class="tag-chip">Trail Conditioning</span>
+                  <span class="tag-chip">Team Rhythm</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION (WITH REAL COACHES PHOTO) -->
+      <section id="about" class="section section-white scroll-section" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about-grid">
+            <div class="reveal">
+              <p class="eyebrow">About Our Club</p>
+              <h2 id="about-heading" class="section-title">
+                Guided by Coaches, Built for <em>Every Morning</em>
+              </h2>
+              <p style="margin-top:20px;color:var(--ink-secondary);font-size:16px;">
+                Our running and trekking community brings together 70+ athletes for structured early-morning trail runs
+                and weekend mountain explorations. Every session emphasizes steady progression, mutual support on steep
+                climbs, and showing up consistently as a team.
+              </p>
+              <p style="margin-top:14px;color:var(--ink-muted);font-size:15.5px;">
+                Instead of scattering route notes across chat threads, coaches publish every official program briefing
+                directly on this page so members always know exact timings, routes, and essentials for their next
+                outing.
+              </p>
+
+              <div class="pillars-grid">
+                <div>
+                  <span class="pillar-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title">70+ Athletes</h3>
+                  <p class="pillar-text">A growing community of morning runners and weekend trekkers training together.
+                  </p>
+                </div>
+                <div>
+                  <span class="pillar-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title">Coach Guidance</h3>
+                  <p class="pillar-text">Experienced club coaches lead briefings, pacing groups, and mountain safety.
+                  </p>
+                </div>
+                <div>
+                  <span class="pillar-ico" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title">Live Updates</h3>
+                  <p class="pillar-text">One dedicated Tomorrow's Program box kept live for every upcoming outing.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Coaches Portrait -->
+            <div class="coach-card reveal" style="--reveal-delay: 120ms;">
+              <img class="safe-img" src="./assets/images/coaches-pine-ridge.jpg"
+                alt="Club coaches conversing on a sunlit pine mountain trail" data-fallback="Club Coaching Team" />
+              <div class="coach-card-overlay">
+                <p class="font-mono" style="margin:0;font-size:11.5px;color:var(--amber);letter-spacing:0.06em;">CLUB
+                  LEADERSHIP</p>
+                <p class="font-display" style="margin:6px 0 0;font-size:32px;line-height:1.05;color:#fff;">Experienced
+                  Club Coaches</p>
+                <p style="margin:8px 0 0;font-size:13.5px;color:#DCE4DF;line-height:1.5;">
+                  Guiding early-morning trail runs, weekend treks, and live route announcements for the entire squad.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TREK PHOTOS TEASER (OPENS SEPARATE TREK PHOTOS PAGE) -->
+      <section class="section section-sand" aria-labelledby="trek-teaser-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span>Real Club Moments</span>
+              </p>
+              <h2 id="trek-teaser-heading" class="section-title">Trek <em>Photos</em></h2>
+              <p class="section-lead">
+                Browse our real group portraits and mountain trek moments on the dedicated Trek Photos page.
+              </p>
+            </div>
+            <a href="#trek-photos" class="btn btn-primary" data-route="trek-photos">
+              <span>Open Trek Photos Page</span>
+              <svg class="ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="home-trek-teaser" class="teaser-grid"></div>
+        </div>
+      </section>
+
+      <!-- OTHER -> CLUB INFO (CLEAN, ZERO FAKE FORMS OR REGISTER BUTTONS) -->
+      <section id="club-info" class="section section-white scroll-section" aria-labelledby="club-info-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>Member Guide</span>
+              </p>
+              <h2 id="club-info-heading" class="section-title">Stay Updated for <em>Every Outing</em></h2>
+              <p class="section-lead">
+                Everything members need before stepping onto the trail is centralized cleanly in one place.
+              </p>
+            </div>
+          </div>
+
+          <div class="club-info-grid">
+            <div class="info-card reveal">
+              <span class="info-card-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </span>
+              <h3 class="font-display" style="font-size:28px;line-height:1.1;">Check Tomorrow's Program</h3>
+              <p style="font-size:14px;color:var(--ink-muted);">
+                Visit the live program board above for the latest route, meeting timing, and gear instructions posted by
+                your coaches.
+              </p>
+            </div>
+
+            <div class="info-card reveal" style="--reveal-delay: 90ms;">
+              <span class="info-card-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+                </svg>
+              </span>
+              <h3 class="font-display" style="font-size:28px;line-height:1.1;">Morning &amp; Weekend Formats</h3>
+              <p style="font-size:14px;color:var(--ink-muted);">
+                Early-morning trail runs keep weekday conditioning steady while weekend mountain treks explore longer
+                alpine routes together.
+              </p>
+            </div>
+
+            <div class="info-card reveal" style="--reveal-delay: 180ms;">
+              <span class="info-card-ico" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <h3 class="font-display" style="font-size:28px;line-height:1.1;">Coach &amp; Desk Contact</h3>
+              <p style="font-size:14px;color:var(--ink-muted);">
+                Questions about upcoming runs or trekking sessions? Reach the team directly at
+                <a href="mailto:farmanshafi2007@gmail.com"
+                  style="color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px;">farmanshafi2007@gmail.com</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OTHER -> ABOUT DEVELOPER (MADE BY FARMAN FROM FORGESOFTWARES) -->
+      <section id="developer" class="section section-warm scroll-section" aria-labelledby="developer-heading">
+        <div class="container">
+          <div class="dev-card reveal">
+            <div>
+              <div class="dev-badge-wrap">
+                <div class="dev-monogram" aria-hidden="true">FS</div>
+                <div>
+                  <p class="eyebrow" style="margin-bottom:2px;">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                    <span>Other &middot; About Developer</span>
+                  </p>
+                  <p class="font-mono" style="font-size:12px;color:var(--ink-muted);">ForgeSoftwares</p>
+                </div>
+              </div>
+
+              <h2 id="developer-heading" class="section-title" style="font-size:clamp(34px,4.5vw,46px);">
+                Made by <em>Farman</em> from ForgeSoftwares
+              </h2>
+              <p style="margin:14px 0 0;color:var(--ink-secondary);font-size:15.5px;">
+                Designed and engineered at <strong>ForgeSoftwares</strong> to give the club a clean, fast web home
+                where coaches publish live daily briefings and members browse trek photography effortlessly.
+              </p>
+
+              <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="mailto:farmanshafi2007@gmail.com" class="btn btn-primary btn-sm">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                  <span>Contact Farman</span>
+                </a>
+                <a href="#trek-photos" class="btn btn-secondary btn-sm" data-route="trek-photos">
+                  <span>View Trek Photos</span>
+                  <svg class="ico ico-sm ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="dev-stack-grid">
+              <div class="dev-pillar">
+                <div class="dev-pillar-head">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                  <span>Live Firestore Dispatch</span>
+                </div>
+                <p>Real-time <code>onSnapshot</code> sync updates Tomorrow's Program box immediately with verbatim text
+                  preservation.</p>
+              </div>
+
+              <div class="dev-pillar">
+                <div class="dev-pillar-head">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span>Coach Auth Security</span>
+                </div>
+                <p>Strict Google OAuth gate restricted exclusively to verified club coach accounts.</p>
+              </div>
+
+              <div class="dev-pillar">
+                <div class="dev-pillar-head">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  </svg>
+                  <span>Pro UI/UX Craft</span>
+                </div>
+                <p>Instrument Serif display type, calculated grid proportions, and Apple-inspired luminous animations.</p>
+              </div>
+
+              <div class="dev-pillar">
+                <div class="dev-pillar-head">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                  <span>ForgeSoftwares Build</span>
+                </div>
+                <p>Zero-build ES Module architecture with separate Trek Photos gallery page and responsive touch UX.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= SEPARATE TREK PHOTOS PAGE VIEW ================= -->
+    <main id="trek-photos-page" class="hidden" aria-labelledby="trek-page-heading">
+      <section class="page-banner">
+        <div class="container" style="position:relative;z-index:2;">
+          <div class="breadcrumb">
+            <button type="button" id="trek-back-home-link">Home</button>
+            <span aria-hidden="true">/</span>
+            <span>Trek Photos</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;">
+            <div>
+              <h1 id="trek-page-heading" class="hero-title" style="font-size:clamp(42px,6vw,68px);">
+                Club &amp; Trek <em>Photos</em>
+              </h1>
+              <p style="margin:14px 0 0;max-width:580px;font-size:16px;color:rgba(240,245,242,0.88);">
+                Real moments from our morning squad muster, mountain meadow briefings, and ridge treks together.
+              </p>
+            </div>
+
+            <button type="button" id="trek-back-btn" class="btn btn-glass">
+              <svg class="ico ico-sm ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back to Main Site</span>
+            </button>
+          </div>
+
+          <div class="trek-stats-row">
+            <span class="trek-stat-pill">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span id="trek-photo-count">4 Authentic Club Photos</span>
+            </span>
+            <span class="trek-stat-pill">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              <span>70+ Active Athletes</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-warm" style="border-bottom:none;">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Gallery</p>
+              <h2 class="section-title" style="font-size:clamp(32px,4vw,44px);">Captured on the <em>Trail</em></h2>
+            </div>
+
+            <div id="gallery-filters" class="filter-bar" role="tablist" aria-label="Filter trek photos by category">
+              <button type="button" class="filter-btn active" data-cat="All">All</button>
+              <button type="button" class="filter-btn" data-cat="Mountain Treks">Mountain Treks</button>
+              <button type="button" class="filter-btn" data-cat="Community">Club &amp; Coaches</button>
+            </div>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER WITH ATTRIBUTION & COACH PORTAL -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <p class="font-display" style="font-size:32px;color:#fff;margin:0;line-height:1;">Ridgeway</p>
+            <p class="font-mono" style="margin:6px 0 0;font-size:12px;color:var(--amber);">Run Together. Explore
+              Together.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#home" data-route="home">Home</a>
+            <a href="#program" data-route="program">Program</a>
+            <a href="#trek-photos" data-route="trek-photos">Trek Photos</a>
+            <a href="#activities" data-route="activities">Activities</a>
+            <a href="#about" data-route="about">About</a>
+            <a href="#developer" data-route="developer">About Developer</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p class="forge-credit">Made by <strong>Farman</strong> from <strong>ForgeSoftwares</strong></p>
+          <button type="button" id="open-coach-portal-btn" class="coach-hidden-link" aria-label="Coach Portal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Coach Portal</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Trek photo viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-stage">
+        <span id="lb-counter" class="lightbox-counter">1 / 1</span>
+        <img id="lb-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <div>
+          <p id="lb-meta" class="font-mono" style="margin:0;font-size:12px;color:var(--amber);"></p>
+          <h3 id="lb-title" class="font-display" style="font-size:30px;margin-top:4px;color:#fff;line-height:1.1;"></h3>
+          <p id="lb-caption" style="margin:6px 0 0;font-size:13.5px;color:#CBD5D0;max-width:560px;"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="lb-prev" class="btn btn-glass btn-sm" aria-label="Previous photo">
+            <svg class="ico ico-sm ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Prev</span>
+          </button>
+          <button type="button" id="lb-next" class="btn btn-glass btn-sm" aria-label="Next photo">
+            <span>Next</span>
+            <svg class="ico ico-sm ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+          <button type="button" id="lb-close" class="btn btn-primary btn-sm" aria-label="Close photo viewer">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL TOP + TOAST -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll back to top">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5" />
+      <polyline points="5 12 12 5 19 12" />
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg class="ico ico-sm" style="color:var(--amber);" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <!-- ================= PRIVATE COACH ADMIN DASHBOARD ================= -->
+  <div id="coach-view" class="hidden">
+    <header class="coach-topbar">
+      <div class="container coach-topbar-inner">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <button type="button" id="back-to-public-btn" class="btn btn-secondary btn-sm">
+            <svg class="ico ico-sm ico-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Public Site</span>
+          </button>
+          <span style="color:var(--border-strong);" aria-hidden="true">/</span>
+          <span class="font-display" style="font-size:25px;">Coach Administration</span>
+        </div>
+        <div id="coach-user-bar" class="hidden" style="display:flex;align-items:center;gap:12px;">
+          <span id="coach-email-display" class="font-mono" style="font-size:12px;color:var(--ink-muted);"></span>
+          <button type="button" id="coach-signout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container coach-main">
+      <!-- Auth Loading -->
+      <div id="coach-loading" class="gate-card" style="text-align:center;">
+        <p style="margin:0;font-size:14px;color:var(--ink-muted);">Verifying authentication session...</p>
+      </div>
+
+      <!-- Locked Sign-In Gate -->
+      <div id="coach-signin-gate" class="gate-card hidden">
+        <div class="gate-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <p class="font-mono" style="margin:0 0 6px;font-size:12px;color:var(--ink-muted);">Private Coach Console</p>
+        <h1 style="font-size:40px;line-height:1.05;">Authorized Coach <em>Access Only</em></h1>
+        <p style="margin:12px 0 0;font-size:14.5px;color:var(--ink-muted);">
+          This portal is strictly locked to the authorized club coach Google accounts. Any other email attempting to
+          sign in is automatically rejected, and backend Firestore Security Rules block all unauthorized writes.
+        </p>
+
+        <div id="coach-rejected-alert" class="alert alert-error hidden" role="alert"></div>
+        <div id="coach-auth-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="google-signin-btn" class="btn btn-primary" style="flex:1;">Sign in with Google</button>
+          <button type="button" id="gate-back-btn" class="btn btn-secondary">Back to Website</button>
+        </div>
+      </div>
+
+      <!-- Authorized Coach Workspace -->
+      <div id="coach-workspace" class="hidden">
+        <div
+          style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;">
+          <div>
+            <p id="coach-welcome-badge" class="eyebrow">Verified Coach</p>
+            <h1 style="font-size:48px;line-height:1.03;">Program Dispatch <em>Composer</em></h1>
+            <p style="margin:8px 0 0;font-size:15px;color:var(--ink-muted);">
+              Write or paste your briefing below. Every line break, blank line, and symbol is stored verbatim and
+              published live immediately.
+            </p>
+          </div>
+          <div class="font-mono" style="font-size:12px;color:var(--ink-muted);">
+            Total Published: <strong id="coach-total-count" style="color:var(--ink);">0</strong>
+          </div>
+        </div>
+
+        <div id="coach-status-banner" class="alert hidden" role="status"></div>
+
+        <div class="composer-grid">
+          <!-- Form -->
+          <form id="announcement-form" class="card-box" novalidate>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--border);">
+              <h2 id="composer-heading" style="font-family:var(--font-sans);font-size:18px;font-weight:700;">New Program
+                Announcement</h2>
+              <button type="button" id="cancel-edit-top-btn" class="hidden"
+                style="background:none;border:none;font-size:12px;font-weight:600;color:var(--ink-muted);text-decoration:underline;">
+                Cancel Editing
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="program-date-input">Program Date</label>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <input id="program-date-input" type="date" class="input font-mono" style="flex:1;min-width:190px;"
+                  required />
+                <div class="quick-dates">
+                  <button type="button" class="quick-date-btn" data-offset="1">Tomorrow</button>
+                  <button type="button" class="quick-date-btn" data-offset="0">Today</button>
+                  <button type="button" class="quick-date-btn" data-offset="2">+2 Days</button>
+                </div>
+              </div>
+              <p id="selected-date-label" class="font-mono" style="margin:6px 0 0;font-size:12px;color:var(--ink-muted);">
+              </p>
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <label for="announcement-textarea" style="margin:0;">Announcement Message</label>
+                <span id="char-counter" class="font-mono" style="font-size:12px;color:var(--ink-muted);">0 / 5,000</span>
+              </div>
+              <textarea id="announcement-textarea" rows="11" class="textarea"
+                placeholder="Write or paste your full briefing here...&#10;&#10;Example:&#10;MORNING RUN BRIEFING&#10;Time: ...&#10;Route: ...&#10;Bring: Water, trail shoes"
+                required></textarea>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--ink-muted);">
+                Exact text preservation enabled &mdash; line breaks, spacing, and emojis are stored and shown unchanged.
+              </p>
+            </div>
+
+            <div id="composer-error" class="alert alert-error hidden" role="alert"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+              <button type="submit" id="publish-btn" class="btn btn-primary">Publish Announcement</button>
+              <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Cancel</button>
+            </div>
+          </form>
+
+          <!-- Live Preview -->
+          <div class="program-card">
+            <div class="program-card-head">
+              <span class="font-mono" style="font-size:12px;font-weight:600;color:var(--forest);">Live Public Website
+                Preview</span>
+              <span id="preview-short-date" class="font-mono" style="font-size:12px;color:var(--ink-muted);"></span>
+            </div>
+            <div style="padding:24px;">
+              <div id="preview-meta" class="font-mono" style="font-size:12px;color:var(--ink-muted);margin-bottom:14px;">
+              </div>
+              <div id="preview-body"
+                style="font-size:15px;line-height:1.68;color:var(--ink);white-space:pre-wrap;word-break:break-word;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History -->
+        <section style="margin-top:48px;padding-top:36px;border-top:1px solid var(--border-strong);">
+          <div class="history-head">
+            <div>
+              <h2 style="font-size:38px;">Previous Announcements <em>History</em></h2>
+              <p style="margin:4px 0 0;font-size:14px;color:var(--ink-muted);">
+                Edit or delete any published announcement. Changes sync to the public site immediately.
+              </p>
+            </div>
+            <div class="history-controls">
+              <input id="history-search" type="search" class="input" style="width:220px;background:#fff;"
+                placeholder="Search announcements..." aria-label="Search previous announcements" />
+              <input id="history-date-filter" type="date" class="input font-mono" style="width:170px;background:#fff;"
+                aria-label="Filter by date" />
+              <button type="button" id="history-clear-date" class="btn btn-secondary btn-sm hidden">Clear Date</button>
+            </div>
+          </div>
+          <div id="coach-history-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= FIREBASE + APPLICATION LOGIC (ESM) ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    import {
+      addDoc,
+      collection,
+      deleteDoc,
+      doc,
+      getFirestore,
+      limit,
+      onSnapshot,
+      query,
+      serverTimestamp,
+      updateDoc,
+      where
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. FIREBASE CONFIGURATION & AUTHORIZED COACHES
+    // =========================================================================
+    const firebaseConfig = {
+      projectId: "direct-bivouac-s07pf",
+      appId: "1:1004274449142:web:02df77e65af9ec13254ad7",
+      apiKey: "AIzaSyCUD3Lk0IQd0VSxHloJaHjkLBjQVJmSY80",
+      authDomain: "direct-bivouac-s07pf.firebaseapp.com",
+      firestoreDatabaseId: "ai-studio-30211f1a-33d2-4667-a91a-a1eba679d665",
+      storageBucket: "direct-bivouac-s07pf.firebasestorage.app",
+      messagingSenderId: "1004274449142"
+    };
+
+    const AUTHORIZED_COACH_EMAILS = [
+      "farmanshafi2007@gmail.com",
+      "abidaminbhat123@gmail.com"
+    ];
+
+    const ANNOUNCEMENT_MAX_LENGTH = 5000;
+    const PROGRAM_DATE_REGEX = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    // =========================================================================
+    // 2. REAL CLUB & TREK PHOTOS ONLY (ZERO DUMMY AI PICS)
+    // =========================================================================
+    const GALLERY_ITEMS = [
+      {
+        title: "Club Group Muster",
+        category: "Community",
+        subtitle: "70+ Athletes · Morning Squad",
+        shape: "wide",
+        pos: "46% 44%",
+        caption: "Our full running and trekking squad gathered together in club colors after morning conditioning.",
+        image: "./assets/images/club-group-photo.jpg"
+      },
+      {
+        title: "Meadow Briefing Circle",
+        category: "Mountain Treks",
+        subtitle: "Weekend Mountain Trek",
+        shape: "landscape",
+        pos: "center 45%",
+        caption: "Group route review and rest stop across the mountain meadow during a weekend trek.",
+        image: "./assets/images/trek-meadow-circle.jpg"
+      },
+      {
+        title: "Pine Ridge Trek Crew",
+        category: "Mountain Treks",
+        subtitle: "Forest Ridge Ascent",
+        shape: "portrait",
+        pos: "center 58%",
+        caption: "Trekkers pausing along the pine-needle ridge path during a morning mountain climb.",
+        image: "./assets/images/trek-pine-crew.jpg"
+      },
+      {
+        title: "Club Coaches on the Trail",
+        category: "Community",
+        subtitle: "Coach Leadership",
+        shape: "portrait",
+        pos: "center 18%",
+        caption: "Club coaches reviewing trail conditions and pace plans during a ridge climb.",
+        image: "./assets/images/coaches-pine-ridge.jpg"
+      }
+    ];
+
+    function makeMountainFallbackDataUri(label) {
+      const safe = (label || "Ridgeway Trail").replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+        <rect width="800" height="500" fill="#14201B"/>
+        <path d="M0 380 L180 210 L320 310 L510 140 L680 280 L800 200 L800 500 L0 500 Z" fill="#174D36" opacity="0.6"/>
+        <path d="M0 420 L240 280 L430 370 L640 240 L800 340 L800 500 L0 500 Z" fill="#0E1613" opacity="0.88"/>
+        <text x="40" y="455" fill="#DCE4DF" font-family="sans-serif" font-size="22" font-weight="600">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function wireSafeImages(root = document) {
+      root.querySelectorAll("img.safe-img").forEach((img) => {
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = "1";
+          img.src = makeMountainFallbackDataUri(img.dataset.fallback || img.alt);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 3. DATE, AUTH, AND SORTING HELPERS
+    // =========================================================================
+    function formatLocalDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getOffsetDate(days) {
+      const now = new Date();
+      return formatLocalDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days));
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!PROGRAM_DATE_REGEX.test(dateStr)) return dateStr;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Intl.DateTimeFormat("en-US", {
+        weekday: "long", month: "long", day: "numeric", year: "numeric"
+      }).format(new Date(y, m - 1, d));
+    }
+
+    function formatShortDate(dateStr) {
+      if (!PROGRAM_DATE_REGEX.test(dateStr)) return dateStr;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Intl.DateTimeFormat("en-US", {
+        weekday: "short", month: "short", day: "numeric", year: "numeric"
+      }).format(new Date(y, m - 1, d));
+    }
+
+    function formatTimestamp(ms) {
+      if (!ms || Number.isNaN(ms)) return "Just now";
+      return new Intl.DateTimeFormat("en-US", {
+        month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+      }).format(new Date(ms));
+    }
+
+    function getRelativeDayLabel(dateStr) {
+      const today = getOffsetDate(0);
+      const tomorrow = getOffsetDate(1);
+      if (dateStr === tomorrow) return "Tomorrow";
+      if (dateStr === today) return "Today";
+      if (dateStr > tomorrow) return "Upcoming";
+      return "Latest Program";
+    }
+
+    function isAuthorizedCoachEmail(email) {
+      if (typeof email !== "string") return false;
+      const normalized = email.trim().toLowerCase();
+      return Boolean(normalized) && AUTHORIZED_COACH_EMAILS.includes(normalized);
+    }
+
+    function evaluateCoachAccess(user) {
+      if (!user) return { allowed: false, reason: "unauthenticated" };
+      const email = (user.email || "").trim();
+      if (!email || !isAuthorizedCoachEmail(email)) {
+        return { allowed: false, reason: "unauthorized", rejectedEmail: email || "this account" };
+      }
+      if (user.emailVerified !== true) {
+        return { allowed: false, reason: "unverified", rejectedEmail: email };
+      }
+      return { allowed: true };
+    }
+
+    function sortAnnouncements(items) {
+      return [...items].sort((a, b) => {
+        if (a.programDate !== b.programDate) return b.programDate.localeCompare(a.programDate);
+        if (a.updatedAtMs !== b.updatedAtMs) return b.updatedAtMs - a.updatedAtMs;
+        return b.id.localeCompare(a.id);
+      });
+    }
+
+    // Resolves strictly to ONE single announcement for the public single-box program view
+    function resolveSingleProgram(items) {
+      const sorted = sortAnnouncements(items);
+      const tomorrow = getOffsetDate(1);
+      const today = getOffsetDate(0);
+
+      if (sorted.length === 0) return null;
+
+      const tomorrowMatches = sorted.filter((i) => i.programDate === tomorrow);
+      if (tomorrowMatches.length > 0) return tomorrowMatches[0];
+
+      const upcoming = sorted.filter((i) => i.programDate >= today);
+      if (upcoming.length > 0) {
+        const soonest = upcoming.reduce((min, i) => (i.programDate < min ? i.programDate : min), upcoming[0].programDate);
+        return sorted.find((i) => i.programDate === soonest) || sorted[0];
+      }
+      return sorted[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const initialHash = window.location.hash;
+    const state = {
+      view: initialHash === "#coach" ? "coach" : "public",
+      publicPage: initialHash === "#trek-photos" ? "trek-photos" : "home",
+      authReady: false,
+      user: null,
+      rejectedEmail: null,
+      announcements: [],
+      announcementsLoading: true,
+      announcementsError: null,
+      editingId: null,
+      pendingDeleteId: null,
+      galleryCategory: "All",
+      lightboxIndex: -1
+    };
+
+    // =========================================================================
+    // 5. TOAST, SCROLL PROGRESS, REVEAL & KPI ANIMATIONS
+    // =========================================================================
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toast-text");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastTextEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    const scrollProgress = document.getElementById("scroll-progress");
+    const siteHeader = document.getElementById("site-header");
+    const scrollTopBtn = document.getElementById("scroll-top-btn");
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+      siteHeader.classList.toggle("scrolled", y > 14);
+      scrollTopBtn.classList.toggle("show", y > 480 && state.view === "public");
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          const countEl = entry.target.querySelector("[data-count]");
+          if (countEl && !countEl.dataset.counted) {
+            animateCount(countEl);
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    function observeReveals(root = document) {
+      root.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+        revealObserver.observe(el);
+      });
+    }
+
+    function animateCount(el) {
+      el.dataset.counted = "1";
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || "";
+      const duration = 900;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(target * eased);
+        el.textContent = `${val}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 6. MENU DROPDOWN, MOBILE DRAWER & MULTI-PAGE NAVIGATION
+    // =========================================================================
+    const publicView = document.getElementById("public-view");
+    const coachView = document.getElementById("coach-view");
+    const homePage = document.getElementById("home-page");
+    const trekPhotosPage = document.getElementById("trek-photos-page");
+
+    const otherDropdown = document.getElementById("other-dropdown");
+    const otherDropdownBtn = document.getElementById("other-dropdown-btn");
+    const mobileToggle = document.getElementById("mobile-menu-toggle");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    const mobileIcoOpen = document.getElementById("mobile-ico-open");
+    const mobileIcoClose = document.getElementById("mobile-ico-close");
+
+    function closeMenus() {
+      otherDropdown.classList.remove("open");
+      otherDropdownBtn.setAttribute("aria-expanded", "false");
+      mobileDrawer.classList.add("hidden");
+      mobileToggle.setAttribute("aria-expanded", "false");
+      mobileIcoOpen.classList.remove("hidden");
+      mobileIcoClose.classList.add("hidden");
+    }
+
+    otherDropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !otherDropdown.classList.contains("open");
+      otherDropdown.classList.toggle("open", willOpen);
+      otherDropdownBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!otherDropdown.contains(e.target)) {
+        otherDropdown.classList.remove("open");
+        otherDropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    mobileToggle.addEventListener("click", () => {
+      const willOpen = mobileDrawer.classList.contains("hidden");
+      mobileDrawer.classList.toggle("hidden", !willOpen);
+      mobileToggle.setAttribute("aria-expanded", String(willOpen));
+      mobileIcoOpen.classList.toggle("hidden", willOpen);
+      mobileIcoClose.classList.toggle("hidden", !willOpen);
+    });
+
+    function syncActiveMenu(activeKey) {
+      document.querySelectorAll(".nav-item[data-route], .mobile-nav-link[data-route]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.route === activeKey);
+      });
+    }
+
+    function openPublicRoute(routeKey, updateHash = true) {
+      closeMenus();
+      if (state.view === "coach") {
+        coachView.classList.add("hidden");
+        publicView.classList.remove("hidden");
+        state.view = "public";
+      }
+
+      if (routeKey === "trek-photos") {
+        state.publicPage = "trek-photos";
+        homePage.classList.add("hidden");
+        trekPhotosPage.classList.remove("hidden");
+        syncActiveMenu("trek-photos");
+        if (updateHash && window.location.hash !== "#trek-photos") {
+          history.pushState(null, "", "#trek-photos");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderGallery();
+        observeReveals(trekPhotosPage);
+        return;
+      }
+
+      state.publicPage = "home";
+      trekPhotosPage.classList.add("hidden");
+      homePage.classList.remove("hidden");
+      syncActiveMenu(routeKey);
+      observeReveals(homePage);
+
+      const targetHash = `#${routeKey}`;
+      if (updateHash && window.location.hash !== targetHash) {
+        history.pushState(null, "", targetHash);
+      }
+
+      requestAnimationFrame(() => {
+        if (routeKey === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const sec = document.getElementById(routeKey);
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    function setView(nextView) {
+      closeMenus();
+      state.view = nextView;
+      if (nextView === "coach") {
+        publicView.classList.add("hidden");
+        coachView.classList.remove("hidden");
+        scrollTopBtn.classList.remove("show");
+        if (window.location.hash !== "#coach") window.location.hash = "#coach";
+        window.scrollTo({ top: 0 });
+        renderCoachView();
+      } else {
+        coachView.classList.add("hidden");
+        publicView.classList.remove("hidden");
+        if (window.location.hash === "#coach") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        openPublicRoute(state.publicPage || "home", false);
+      }
+    }
+
+    document.querySelectorAll("[data-route]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        openPublicRoute(link.dataset.route, true);
+      });
+    });
+
+    document.getElementById("trek-back-home-link").addEventListener("click", () => openPublicRoute("home", true));
+    document.getElementById("trek-back-btn").addEventListener("click", () => openPublicRoute("home", true));
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash;
+      if (h === "#coach") {
+        setView("coach");
+      } else if (h === "#trek-photos") {
+        openPublicRoute("trek-photos", false);
+      } else if (h && h.length > 1) {
+        openPublicRoute(h.slice(1), false);
+      } else {
+        openPublicRoute("home", false);
+      }
+    });
+
+    document.getElementById("open-coach-portal-btn").addEventListener("click", () => setView("coach"));
+    document.getElementById("dropdown-coach-btn").addEventListener("click", () => setView("coach"));
+    document.getElementById("mobile-coach-btn").addEventListener("click", () => setView("coach"));
+    document.getElementById("back-to-public-btn").addEventListener("click", () => setView("public"));
+    document.getElementById("gate-back-btn").addEventListener("click", () => setView("public"));
+
+    // =========================================================================
+    // 7. PUBLIC TOMORROW'S PROGRAM RENDERER (STRICTLY ONE BOX)
+    // =========================================================================
+    const programContainer = document.getElementById("program-container");
+    const programStatusDate = document.getElementById("program-status-date");
+
+    function createProgramCardEl(item) {
+      const article = document.createElement("article");
+      article.className = "program-card";
+
+      const head = document.createElement("div");
+      head.className = "program-card-head";
+
+      const meta = document.createElement("div");
+      meta.className = "program-meta font-mono";
+      meta.innerHTML = `
+        <span class="program-tag">${escapeHtml(getRelativeDayLabel(item.programDate))}</span>
+        <strong style="color:var(--ink);">${escapeHtml(formatDisplayDate(item.programDate))}</strong>
+        <span>&middot;</span>
+        <span>Updated ${escapeHtml(formatTimestamp(item.updatedAtMs))}</span>
+      `;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn btn-secondary btn-sm";
+      const copyIcon = `<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const checkIcon = `<svg class="ico ico-sm" style="color:var(--forest);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+      copyBtn.innerHTML = `${copyIcon}<span>Copy Briefing</span>`;
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(item.content);
+          copyBtn.innerHTML = `${checkIcon}<span>Copied</span>`;
+          showToast("Briefing copied to clipboard");
+          setTimeout(() => { copyBtn.innerHTML = `${copyIcon}<span>Copy Briefing</span>`; }, 1800);
+        } catch {
+          showToast("Unable to access clipboard");
+        }
+      });
+
+      head.append(meta, copyBtn);
+
+      const body = document.createElement("div");
+      body.className = "program-body";
+      // Preserves exact multiline text verbatim (no HTML parsing, no trimming)
+      body.textContent = item.content;
+
+      article.append(head, body);
+      return article;
+    }
+
+    function renderPublicProgram() {
+      programStatusDate.textContent = `Tomorrow: ${formatDisplayDate(getOffsetDate(1))}`;
+
+      if (state.announcementsLoading) {
+        programContainer.innerHTML = `<div class="card-box" style="text-align:center;color:var(--ink-muted);font-size:14px;">Loading tomorrow's program...</div>`;
+        return;
+      }
+
+      if (state.announcementsError) {
+        programContainer.innerHTML = `<div class="alert alert-error">${escapeHtml(state.announcementsError)}</div>`;
+        return;
+      }
+
+      const activeItem = resolveSingleProgram(state.announcements);
+      programContainer.innerHTML = "";
+
+      if (!activeItem) {
+        programContainer.innerHTML = `
+          <div class="card-box" style="text-align:center;padding:46px 24px;">
+            <p class="eyebrow" style="justify-content:center;">Awaiting Coach Dispatch</p>
+            <h3 class="font-display" style="font-size:34px;">No Program Published Yet</h3>
+            <p style="margin:10px auto 0;max-width:480px;font-size:14.5px;color:var(--ink-muted);">
+              Our coaches post tomorrow's route, departure time, and gear notes here ahead of every session.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      programContainer.appendChild(createProgramCardEl(activeItem));
+    }
+
+    // =========================================================================
+    // 8. TREK PHOTOS PAGE + HOME TEASER + LIGHTBOX
+    // =========================================================================
+    const galleryGrid = document.getElementById("gallery-grid");
+    const homeTeaser = document.getElementById("home-trek-teaser");
+    const trekPhotoCount = document.getElementById("trek-photo-count");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCounter = document.getElementById("lb-counter");
+    const lbMeta = document.getElementById("lb-meta");
+    const lbTitle = document.getElementById("lb-title");
+    const lbCaption = document.getElementById("lb-caption");
+
+    function getFilteredGallery() {
+      return state.galleryCategory === "All"
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((g) => g.category === state.galleryCategory);
+    }
+
+    function createGalleryCard(item, idx, delayMs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const shapeClass = item.shape === "wide" ? "is-wide" : item.shape === "portrait" ? "is-portrait" : "";
+      btn.className = `gallery-card reveal ${shapeClass}`;
+      btn.style.setProperty("--reveal-delay", `${delayMs}ms`);
+      btn.setAttribute("aria-label", `Inspect photo: ${item.title}`);
+      btn.innerHTML = `
+        <div class="gallery-thumb">
+          <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" style="object-position:${escapeHtml(item.pos || "center center")};" data-fallback="${escapeHtml(item.title)}" loading="lazy" />
+          <span class="gallery-zoom-badge" aria-hidden="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </span>
+        </div>
+        <div class="gallery-info">
+          <p class="font-mono" style="margin:0 0 5px;font-size:11px;color:var(--forest);font-weight:600;">
+            ${escapeHtml(item.category)}
+          </p>
+          <div class="gallery-title">${escapeHtml(item.title)}</div>
+          <p style="margin:5px 0 0;font-size:12.5px;color:var(--ink-muted);">${escapeHtml(item.subtitle)}</p>
+        </div>
+      `;
+      btn.addEventListener("click", () => openLightbox(idx, getFilteredGallery()));
+      return btn;
+    }
+
+    function renderHomeTeaser() {
+      const previewItems = [GALLERY_ITEMS[1], GALLERY_ITEMS[2], GALLERY_ITEMS[3]];
+      homeTeaser.innerHTML = "";
+      previewItems.forEach((item, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "gallery-card reveal";
+        card.style.setProperty("--reveal-delay", `${idx * 90}ms`);
+        card.setAttribute("aria-label", `Inspect photo: ${item.title}`);
+        card.innerHTML = `
+          <div class="gallery-thumb" style="aspect-ratio: 4 / 5;">
+            <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" style="object-position:${escapeHtml(item.pos || "center center")};" data-fallback="${escapeHtml(item.title)}" loading="lazy" />
+            <span class="gallery-zoom-badge" aria-hidden="true">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </span>
+          </div>
+          <div class="gallery-info">
+            <p class="font-mono" style="margin:0 0 5px;font-size:11px;color:var(--forest);font-weight:600;">
+              ${escapeHtml(item.category)}
+            </p>
+            <div class="gallery-title">${escapeHtml(item.title)}</div>
+            <p style="margin:5px 0 0;font-size:12.5px;color:var(--ink-muted);">${escapeHtml(item.subtitle)}</p>
+          </div>
+        `;
+        const fullIdx = GALLERY_ITEMS.indexOf(item);
+        card.addEventListener("click", () => openLightbox(fullIdx, GALLERY_ITEMS));
+        homeTeaser.appendChild(card);
+      });
+      wireSafeImages(homeTeaser);
+      observeReveals(homeTeaser);
+    }
+
+    function renderGallery() {
+      const items = getFilteredGallery();
+      trekPhotoCount.textContent = `${GALLERY_ITEMS.length} Authentic Club Photos`;
+      galleryGrid.innerHTML = "";
+      items.forEach((item, idx) => {
+        galleryGrid.appendChild(createGalleryCard(item, idx, (idx % 2) * 80));
+      });
+      wireSafeImages(galleryGrid);
+      observeReveals(galleryGrid);
+    }
+
+    let currentLightboxList = GALLERY_ITEMS;
+
+    function openLightbox(idx, list = currentLightboxList) {
+      currentLightboxList = list && list.length ? list : GALLERY_ITEMS;
+      state.lightboxIndex = (idx + currentLightboxList.length) % currentLightboxList.length;
+      const item = currentLightboxList[state.lightboxIndex];
+      lbImg.src = item.image;
+      lbImg.alt = item.title;
+      lbImg.onerror = () => { lbImg.src = makeMountainFallbackDataUri(item.title); };
+      lbCounter.textContent = `${state.lightboxIndex + 1} / ${currentLightboxList.length}`;
+      lbMeta.textContent = `${item.category} · ${item.subtitle}`;
+      lbTitle.textContent = item.title;
+      lbCaption.textContent = item.caption;
+      lightbox.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      state.lightboxIndex = -1;
+      lightbox.classList.add("hidden");
+    }
+
+    document.getElementById("gallery-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      state.galleryCategory = btn.dataset.cat;
+      document.querySelectorAll("#gallery-filters .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderGallery();
+    });
+
+    document.getElementById("lb-prev").addEventListener("click", () => openLightbox(state.lightboxIndex - 1));
+    document.getElementById("lb-next").addEventListener("click", () => openLightbox(state.lightboxIndex + 1));
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        otherDropdown.classList.remove("open");
+        otherDropdownBtn.setAttribute("aria-expanded", "false");
+      }
+      if (state.lightboxIndex < 0) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(state.lightboxIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(state.lightboxIndex + 1);
+    });
+
+    // =========================================================================
+    // 9. COACH ADMIN DASHBOARD (DUAL AUTHORIZED COACHES + FULL CRUD)
+    // =========================================================================
+    const coachLoading = document.getElementById("coach-loading");
+    const coachSigninGate = document.getElementById("coach-signin-gate");
+    const coachWorkspace = document.getElementById("coach-workspace");
+    const coachUserBar = document.getElementById("coach-user-bar");
+    const coachEmailDisplay = document.getElementById("coach-email-display");
+    const coachWelcomeBadge = document.getElementById("coach-welcome-badge");
+    const coachRejectedAlert = document.getElementById("coach-rejected-alert");
+    const coachAuthError = document.getElementById("coach-auth-error");
+    const googleSigninBtn = document.getElementById("google-signin-btn");
+    const coachStatusBanner = document.getElementById("coach-status-banner");
+
+    const dateInput = document.getElementById("program-date-input");
+    const textInput = document.getElementById("announcement-textarea");
+    const charCounter = document.getElementById("char-counter");
+    const selectedDateLabel = document.getElementById("selected-date-label");
+    const previewShortDate = document.getElementById("preview-short-date");
+    const previewMeta = document.getElementById("preview-meta");
+    const previewBody = document.getElementById("preview-body");
+    const composerHeading = document.getElementById("composer-heading");
+    const publishBtn = document.getElementById("publish-btn");
+    const cancelEditBtn = document.getElementById("cancel-edit-btn");
+    const cancelEditTopBtn = document.getElementById("cancel-edit-top-btn");
+    const composerError = document.getElementById("composer-error");
+    const coachTotalCount = document.getElementById("coach-total-count");
+    const historySearch = document.getElementById("history-search");
+    const historyDateFilter = document.getElementById("history-date-filter");
+    const historyClearDate = document.getElementById("history-clear-date");
+    const coachHistoryList = document.getElementById("coach-history-list");
+
+    dateInput.value = getOffsetDate(1);
+
+    function showStatusBanner(kind, message) {
+      coachStatusBanner.className = `alert ${kind === "success" ? "alert-success" : "alert-error"}`;
+      coachStatusBanner.textContent = message;
+      coachStatusBanner.classList.remove("hidden");
+    }
+
+    function updateComposerPreview() {
+      const d = dateInput.value;
+      const content = textInput.value;
+      selectedDateLabel.textContent = `Selected: ${formatDisplayDate(d)} (${getRelativeDayLabel(d)})`;
+      previewShortDate.textContent = formatShortDate(d);
+      previewMeta.innerHTML = `<strong style="color:var(--ink);">${escapeHtml(getRelativeDayLabel(d))}</strong> &middot; ${escapeHtml(formatDisplayDate(d))}`;
+      charCounter.textContent = `${content.length.toLocaleString()} / ${ANNOUNCEMENT_MAX_LENGTH.toLocaleString()}`;
+      charCounter.style.color = content.length > ANNOUNCEMENT_MAX_LENGTH ? "var(--danger)" : "var(--ink-muted)";
+
+      document.querySelectorAll(".quick-date-btn").forEach((b) => {
+        const target = getOffsetDate(Number(b.dataset.offset));
+        b.classList.toggle("active", target === d);
+      });
+
+      if (content) {
+        previewBody.style.fontStyle = "normal";
+        previewBody.style.color = "var(--ink)";
+        previewBody.textContent = content;
+      } else {
+        previewBody.style.fontStyle = "italic";
+        previewBody.style.color = "#8F9D98";
+        previewBody.textContent = "Start typing in the message box to preview exactly how members will read this announcement on the public website.";
+      }
+    }
+
+    dateInput.addEventListener("input", updateComposerPreview);
+    textInput.addEventListener("input", () => {
+      composerError.classList.add("hidden");
+      updateComposerPreview();
+    });
+    document.querySelectorAll(".quick-date-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        dateInput.value = getOffsetDate(Number(btn.dataset.offset));
+        updateComposerPreview();
+      });
+    });
+
+    function resetComposer() {
+      state.editingId = null;
+      dateInput.value = getOffsetDate(1);
+      textInput.value = "";
+      composerHeading.textContent = "New Program Announcement";
+      publishBtn.textContent = "Publish Announcement";
+      cancelEditBtn.classList.add("hidden");
+      cancelEditTopBtn.classList.add("hidden");
+      composerError.classList.add("hidden");
+      updateComposerPreview();
+      renderCoachHistory();
+    }
+
+    cancelEditBtn.addEventListener("click", resetComposer);
+    cancelEditTopBtn.addEventListener("click", resetComposer);
+
+    function startEdit(item) {
+      state.editingId = item.id;
+      state.pendingDeleteId = null;
+      dateInput.value = item.programDate;
+      textInput.value = item.content;
+      composerHeading.textContent = "Edit Published Announcement";
+      publishBtn.textContent = "Save Changes";
+      cancelEditBtn.classList.remove("hidden");
+      cancelEditTopBtn.classList.remove("hidden");
+      coachStatusBanner.classList.add("hidden");
+      updateComposerPreview();
+      renderCoachHistory();
+      textInput.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCoachView() {
+      if (!state.authReady) {
+        coachLoading.classList.remove("hidden");
+        coachSigninGate.classList.add("hidden");
+        coachWorkspace.classList.add("hidden");
+        coachUserBar.classList.add("hidden");
+        return;
+      }
+
+      coachLoading.classList.add("hidden");
+      const access = evaluateCoachAccess(state.user);
+
+      if (access.allowed) {
+        coachSigninGate.classList.add("hidden");
+        coachWorkspace.classList.remove("hidden");
+        coachUserBar.classList.remove("hidden");
+        coachEmailDisplay.textContent = state.user.email || "";
+        coachWelcomeBadge.textContent = `Verified Coach · ${state.user.displayName || state.user.email}`;
+        coachTotalCount.textContent = String(state.announcements.length);
+        updateComposerPreview();
+        renderCoachHistory();
+      } else {
+        coachWorkspace.classList.add("hidden");
+        coachUserBar.classList.add("hidden");
+        coachSigninGate.classList.remove("hidden");
+        if (state.rejectedEmail) {
+          coachRejectedAlert.innerHTML = `<strong>Access Rejected:</strong> The account <span class="font-mono">${escapeHtml(state.rejectedEmail)}</span> is not authorized to enter the Coach Portal and has been signed out automatically.`;
+          coachRejectedAlert.classList.remove("hidden");
+        } else {
+          coachRejectedAlert.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderCoachHistory() {
+      const q = historySearch.value.trim().toLowerCase();
+      const df = historyDateFilter.value;
+      historyClearDate.classList.toggle("hidden", !df);
+
+      const filtered = sortAnnouncements(state.announcements).filter((item) => {
+        if (df && item.programDate !== df) return false;
+        if (!q) return true;
+        return (
+          item.content.toLowerCase().includes(q) ||
+          item.programDate.includes(q) ||
+          formatDisplayDate(item.programDate).toLowerCase().includes(q)
+        );
+      });
+
+      coachHistoryList.innerHTML = "";
+      if (state.announcementsLoading) {
+        coachHistoryList.innerHTML = `<div class="card-box" style="font-size:14px;color:var(--ink-muted);">Loading announcement history...</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        coachHistoryList.innerHTML = `
+          <div class="card-box" style="text-align:center;">
+            <p style="margin:0;font-weight:600;font-size:14px;">
+              ${state.announcements.length === 0 ? "No announcements published yet." : "No announcements match your current filter."}
+            </p>
+          </div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "history-item" + (state.editingId === item.id ? " editing" : "");
+
+        const head = document.createElement("div");
+        head.className = "history-item-head";
+
+        const meta = document.createElement("div");
+        meta.className = "font-mono";
+        meta.style.fontSize = "12px";
+        meta.innerHTML = `
+          <strong style="color:var(--ink);">${escapeHtml(formatShortDate(item.programDate))}</strong>
+          <span style="color:#94A19D;"> &middot; </span>
+          <span style="color:var(--forest);">${escapeHtml(getRelativeDayLabel(item.programDate))}</span>
+          <span style="color:#94A19D;"> &middot; </span>
+          <span style="color:var(--ink-muted);">Updated ${escapeHtml(formatTimestamp(item.updatedAtMs))}</span>
+        `;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.alignItems = "center";
+        actions.style.gap = "8px";
+
+        if (state.pendingDeleteId === item.id) {
+          const warn = document.createElement("span");
+          warn.style.fontSize = "12px";
+          warn.style.fontWeight = "600";
+          warn.style.color = "var(--danger)";
+          warn.textContent = "Delete permanently?";
+
+          const confirmBtn = document.createElement("button");
+          confirmBtn.type = "button";
+          confirmBtn.className = "btn btn-danger btn-sm";
+          confirmBtn.textContent = "Confirm Delete";
+          confirmBtn.addEventListener("click", async () => {
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = "Deleting...";
+            try {
+              await deleteDoc(doc(db, "announcements", item.id));
+              if (state.editingId === item.id) resetComposer();
+              state.pendingDeleteId = null;
+              showStatusBanner("success", "Announcement permanently deleted from Firestore and removed from the public site.");
+            } catch (err) {
+              showStatusBanner("error", err instanceof Error ? err.message : "Failed to delete announcement.");
+            }
+          });
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn btn-secondary btn-sm";
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.addEventListener("click", () => {
+            state.pendingDeleteId = null;
+            renderCoachHistory();
+          });
+
+          actions.append(warn, confirmBtn, cancelBtn);
+        } else {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-secondary btn-sm";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => startEdit(item));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-outline btn-sm";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            state.pendingDeleteId = item.id;
+            renderCoachHistory();
+          });
+
+          actions.append(editBtn, delBtn);
+        }
+
+        const body = document.createElement("div");
+        body.className = "history-item-body";
+        body.textContent = item.content;
+
+        head.append(meta, actions);
+        card.append(head, body);
+        coachHistoryList.appendChild(card);
+      });
+    }
+
+    historySearch.addEventListener("input", renderCoachHistory);
+    historyDateFilter.addEventListener("input", renderCoachHistory);
+    historyClearDate.addEventListener("click", () => {
+      historyDateFilter.value = "";
+      renderCoachHistory();
+    });
+
+    // Sign-In & Automatic Rejection of Unauthorized Emails
+    googleSigninBtn.addEventListener("click", async () => {
+      coachAuthError.classList.add("hidden");
+      state.rejectedEmail = null;
+      googleSigninBtn.disabled = true;
+      googleSigninBtn.textContent = "Verifying Google Account...";
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const decision = evaluateCoachAccess(result.user);
+        if (!decision.allowed) {
+          await signOut(auth);
+          state.rejectedEmail = decision.rejectedEmail || result.user.email || "this account";
+          renderCoachView();
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Unable to complete Google Sign-In.";
+        if (!msg.includes("popup-closed-by-user")) {
+          coachAuthError.textContent = msg;
+          coachAuthError.classList.remove("hidden");
+        }
+      } finally {
+        googleSigninBtn.disabled = false;
+        googleSigninBtn.textContent = "Sign in with Google";
+      }
+    });
+
+    document.getElementById("coach-signout-btn").addEventListener("click", async () => {
+      state.rejectedEmail = null;
+      coachStatusBanner.classList.add("hidden");
+      resetComposer();
+      await signOut(auth);
+    });
+
+    // Publish / Update Announcement (Preserving Exact Multiline Text)
+    document.getElementById("announcement-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.user || !evaluateCoachAccess(state.user).allowed) return;
+
+      const programDate = dateInput.value;
+      // NEVER trim content — preserve every leading/trailing space and line break verbatim
+      const content = textInput.value;
+
+      if (!PROGRAM_DATE_REGEX.test(programDate)) {
+        composerError.textContent = "Please select a valid program date (YYYY-MM-DD).";
+        composerError.classList.remove("hidden");
+        return;
+      }
+      if (!content || content.trim().length === 0) {
+        composerError.textContent = "Please enter the announcement details before publishing.";
+        composerError.classList.remove("hidden");
+        return;
+      }
+      if (content.length > ANNOUNCEMENT_MAX_LENGTH) {
+        composerError.textContent = `Announcement text must be ${ANNOUNCEMENT_MAX_LENGTH.toLocaleString()} characters or fewer.`;
+        composerError.classList.remove("hidden");
+        return;
+      }
+
+      composerError.classList.add("hidden");
+      publishBtn.disabled = true;
+      publishBtn.textContent = state.editingId ? "Saving Changes..." : "Publishing...";
+
+      const authorName = (state.user.displayName || "Head Coach").trim().slice(0, 120) || "Head Coach";
+
+      try {
+        if (state.editingId) {
+          await updateDoc(doc(db, "announcements", state.editingId), {
+            programDate,
+            content,
+            authorName,
+            updatedAt: serverTimestamp()
+          });
+          showStatusBanner("success", `Updated announcement for ${formatShortDate(programDate)}. Live on the public site now.`);
+          resetComposer();
+        } else {
+          await addDoc(collection(db, "announcements"), {
+            programDate,
+            content,
+            status: "published",
+            authorUid: state.user.uid,
+            authorName,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showStatusBanner("success", `Published announcement for ${formatShortDate(programDate)}. Live on the public site now.`);
+          textInput.value = "";
+          updateComposerPreview();
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Unable to save announcement.";
+        showStatusBanner(
+          "error",
+          msg.includes("permission") || msg.includes("insufficient")
+            ? "Permission denied by Firestore Security Rules. Only authorized coach accounts can publish."
+            : msg
+        );
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = state.editingId ? "Save Changes" : "Publish Announcement";
+      }
+    });
+
+    // =========================================================================
+    // 10. LIVE FIREBASE SUBSCRIPTIONS
+    // =========================================================================
+    onAuthStateChanged(auth, async (user) => {
+      state.authReady = true;
+      if (user) {
+        const decision = evaluateCoachAccess(user);
+        if (!decision.allowed) {
+          state.user = null;
+          state.rejectedEmail = decision.rejectedEmail || user.email || "this account";
+          await signOut(auth);
+          renderCoachView();
+          return;
+        }
+        state.rejectedEmail = null;
+      }
+      state.user = user;
+      renderCoachView();
+    });
+
+    const announcementsQuery = query(
+      collection(db, "announcements"),
+      where("status", "==", "published"),
+      limit(100)
+    );
+
+    onSnapshot(
+      announcementsQuery,
+      (snapshot) => {
+        state.announcementsLoading = false;
+        state.announcementsError = null;
+        state.announcements = snapshot.docs.map((d) => {
+          const data = d.data();
+          const createdAtMs = data.createdAt?.toMillis ? data.createdAt.toMillis() : Date.now();
+          const updatedAtMs = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : createdAtMs;
+          return {
+            id: d.id,
+            programDate: String(data.programDate || ""),
+            content: String(data.content || ""),
+            status: "published",
+            authorUid: String(data.authorUid || ""),
+            authorName: String(data.authorName || "Head Coach"),
+            createdAtMs,
+            updatedAtMs
+          };
+        });
+        renderPublicProgram();
+        if (state.view === "coach") {
+          coachTotalCount.textContent = String(state.announcements.length);
+          renderCoachHistory();
+        }
+      },
+      (error) => {
+        state.announcementsLoading = false;
+        state.announcementsError = "Unable to load live announcements right now. Please refresh shortly.";
+        console.error("Firestore announcements listener error:", error);
+        renderPublicProgram();
+      }
+    );
+
+    // =========================================================================
+    // 11. INITIALIZE UI
+    // =========================================================================
+    wireSafeImages(document);
+    renderHomeTeaser();
+    renderGallery();
+    renderPublicProgram();
+    updateComposerPreview();
+    observeReveals(document);
+
+    if (state.view === "coach") {
+      setView("coach");
+    } else if (state.publicPage === "trek-photos") {
+      openPublicRoute("trek-photos", false);
+    } else if (initialHash && initialHash.length > 1) {
+      openPublicRoute(initialHash.slice(1), false);
+    }
+  </script>
+</body>
+
+</html>
