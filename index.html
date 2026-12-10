@@ -975,6 +975,11 @@
       border-bottom: 1px solid var(--border);
     }
 
+    #home-page .section:not(#program) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 560px;
+    }
+
     @media (min-width: 768px) {
       .section {
         padding: var(--space-9) 0;
@@ -1279,7 +1284,8 @@
     }
 
     .program-body {
-      padding: clamp(20px, 3.8vw, 32px) clamp(18px, 3.8vw, 32px);
+      padding: clamp(24px, 4.2vw, 38px) clamp(20px, 4vw, 36px);
+      min-height: clamp(144px, 20vw, 196px);
       font-size: clamp(15px, 1.8vw, 16.5px);
       font-weight: 500;
       line-height: 1.78;
@@ -1288,6 +1294,10 @@
       overflow-wrap: anywhere;
       word-break: break-word;
       max-width: 74ch;
+    }
+
+    .program-alert-box.is-empty-box .program-body {
+      min-height: clamp(152px, 21vw, 204px);
     }
 
     @media (max-width: 520px) {
@@ -1699,6 +1709,12 @@
       }
     }
 
+    @media (min-width: 960px) {
+      .gallery-masonry {
+        column-count: 3;
+      }
+    }
+
     .gallery-card {
       break-inside: avoid;
       page-break-inside: avoid;
@@ -2086,9 +2102,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      min-height: 142px;
+      justify-content: flex-start;
+      gap: 14px;
+      min-height: 152px;
       padding: 18px 18px 20px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -2189,6 +2205,13 @@
       color: var(--ink);
       letter-spacing: -0.005em;
       word-break: break-word;
+    }
+
+    .member-card-foot {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 2px;
     }
 
     /* Merged First Box: Abid Hussain & Farman (Spans 2 columns -> 2 + 23 = exact 25-slot 5x5 grid!) */
@@ -3374,20 +3397,18 @@
         </div>
       </section>
 
-      <!-- TOMORROW'S PROGRAM — SIMPLE TEXT + CLEAN STRUCTURED GRID BOX -->
+      <!-- TOMORROW'S PROGRAM — MINIMAL CORNER-LIT BOX (NO CLUTTER TEXT) -->
       <section id="program" class="section section-white scroll-section" aria-labelledby="program-heading">
         <div class="container">
           <div class="section-head reveal">
             <div>
               <h2 id="program-heading" class="section-title">Tomorrow's <em>Program</em></h2>
-              <p class="section-lead">Latest update from our coaches.</p>
             </div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <div>
               <span class="live-badge">
                 <span class="live-dot" aria-hidden="true"></span>
                 <span>Live</span>
               </span>
-              <span id="program-status-date" class="font-mono" style="font-size:13px;color:var(--ink-muted);"></span>
             </div>
           </div>
 
@@ -3395,18 +3416,14 @@
             <canvas id="program-pool-canvas" class="program-pool-canvas" aria-hidden="true"></canvas>
             <div class="program-pool-scrim" aria-hidden="true"></div>
             <div id="program-container" style="position:relative;z-index:2;">
-              <div class="program-alert-box">
+              <div class="program-alert-box is-empty-box">
                 <span class="program-corner-light tl" aria-hidden="true"></span>
                 <span class="program-corner-light tr" aria-hidden="true"></span>
                 <span class="program-corner-light br" aria-hidden="true"></span>
                 <span class="program-corner-light bl" aria-hidden="true"></span>
                 <div class="program-alert-bar" aria-hidden="true"></div>
                 <div class="program-minimal-inner">
-                  <div class="program-alert-main-head">
-                    <span class="alert-day-pill">Tomorrow</span>
-                    <span class="alert-date-display font-mono" style="color:#163035;font-weight:600;">Loading...</span>
-                  </div>
-                  <div class="program-body" style="color:#234047;">Loading tomorrow's program...</div>
+                  <div class="program-body"></div>
                 </div>
               </div>
             </div>
@@ -3439,7 +3456,8 @@
               <div class="feature-media ratio-4x3">
                 <img class="safe-img" src="./assets/images/team-01.jpeg"
                   alt="Club runners and trekkers gathered in a mountain meadow circle for a group briefing"
-                  style="object-position: center 45%;" data-fallback="Weekend Mountain Treks" />
+                  style="object-position: center 45%;" loading="lazy" decoding="async"
+                  data-fallback="Weekend Mountain Treks" />
               </div>
               <div class="feature-body">
                 <span class="feature-num">01 &middot; Group Trekking</span>
@@ -3464,7 +3482,8 @@
               <div class="feature-media ratio-4x5">
                 <img class="safe-img" src="./assets/images/santaripic.jpeg"
                   alt="Five club trekkers standing among tall pine trees along a mountain ridge trail"
-                  style="object-position: center 45%;" data-fallback="Morning Trail Runs" />
+                  style="object-position: center 45%;" loading="lazy" decoding="async"
+                  data-fallback="Morning Trail Runs" />
               </div>
               <div class="feature-body">
                 <span class="feature-num">02 &middot; Trail &amp; Conditioning</span>
@@ -3547,7 +3566,8 @@
 
             <div class="coach-card reveal" style="--reveal-delay: 120ms;">
               <img class="safe-img" src="./assets/images/papaabidsir.jpeg"
-                alt="Club coaches conversing on a sunlit pine mountain trail" data-fallback="Club Coaching Team" />
+                alt="Club coaches conversing on a sunlit pine mountain trail" loading="lazy" decoding="async"
+                data-fallback="Club Coaching Team" />
               <div class="coach-card-overlay">
                 <p class="font-mono" style="margin:0;font-size:11.5px;color:var(--amber);letter-spacing:0.06em;">CLUB
                   LEADERSHIP</p>
@@ -3780,7 +3800,7 @@
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <polyline points="21 15 16 10 5 21" />
               </svg>
-              <span id="trek-photo-count">5 Real Club Photos</span>
+              <span id="trek-photo-count">14 Real Club Photos</span>
             </span>
             <span class="trek-stat-pill">
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -4428,7 +4448,7 @@
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
     // =========================================================================
-    // 2. REAL CLUB & TREK PHOTOS (5 GITHUB REPOSITORY PHOTOS)
+    // 2. REAL CLUB & TREK PHOTOS (14 GITHUB REPOSITORY PHOTOS)
     // =========================================================================
     const GALLERY_ITEMS = [
       {
@@ -4440,6 +4460,27 @@
         image: "./assets/images/grouppic.jpeg"
       },
       {
+        title: "Alpine Lake Lookout",
+        category: "Mountain & Trail",
+        subtitle: "High Altitude Tarn",
+        caption: "High-altitude overlook pointing toward a turquoise glacial lake cradled below snow-flecked peaks.",
+        image: "./assets/images/lake-lookout.jpeg"
+      },
+      {
+        title: "Glacier Tarn Team",
+        category: "Mountain & Trail",
+        subtitle: "Highland Basin",
+        caption: "Four club trekkers gathered with trekking poles alongside crystal alpine waters and sheer granite cliffs.",
+        image: "./assets/images/glacier-lake-crew.jpeg"
+      },
+      {
+        title: "Mountain River Halt",
+        category: "Mountain & Trail",
+        subtitle: "Glacial Stream Break",
+        caption: "Recovering along the stone embankment beside a fast-flowing turquoise mountain river under tall pines.",
+        image: "./assets/images/river-rest.jpeg"
+      },
+      {
         title: "Snow Ridge Ascent",
         category: "Winter Treks",
         subtitle: "Gulmarg Snow Ridge",
@@ -4447,11 +4488,53 @@
         image: "./assets/images/gilmargselfestick.jpeg"
       },
       {
+        title: "Golden Meadow Crew",
+        category: "Club & Runs",
+        subtitle: "Morning Trail Pack",
+        caption: "Four SFC members smiling together across sunlit highland grass during a brisk morning trek.",
+        image: "./assets/images/meadow-selfie.jpeg"
+      },
+      {
+        title: "High Pass Traverse",
+        category: "Mountain & Trail",
+        subtitle: "Alpine Ridge Climb",
+        caption: "Three trekkers with poles cresting a grassy mountain slope above a high-altitude lake basin.",
+        image: "./assets/images/pass-trio.jpeg"
+      },
+      {
         title: "Pine Forest Trail Crew",
         category: "Mountain & Trail",
         subtitle: "Forest Ridge Ascent",
         caption: "Five club members pausing along the pine-needle ridge path during a morning mountain climb.",
         image: "./assets/images/santaripic.jpeg"
+      },
+      {
+        title: "Lakeside Recovery",
+        category: "Mountain & Trail",
+        subtitle: "Highland Waterline",
+        caption: "Resting along weathered alpine boulders at the edge of an open mountain lake under cool skies.",
+        image: "./assets/images/lakeside-pause.jpeg"
+      },
+      {
+        title: "High Meadow Trio",
+        category: "Mountain & Trail",
+        subtitle: "Summit Plateau",
+        caption: "Three club athletes taking in the horizon across a wide highland pasture framed by mountain ridges.",
+        image: "./assets/images/plateau-trio.jpeg"
+      },
+      {
+        title: "Cedar Ridge Ascent",
+        category: "Winter Treks",
+        subtitle: "Subalpine Tree Line",
+        caption: "Three members climbing past wind-sculpted conifers along a steep, snow-dusted ridge slope.",
+        image: "./assets/images/pine-slope.jpeg"
+      },
+      {
+        title: "Lone Pass March",
+        category: "Winter Treks",
+        subtitle: "Alpine Trail Crossing",
+        caption: "Single trekker with field pack making steady progress across an open high-altitude trail crossing.",
+        image: "./assets/images/ridge-walk.jpeg"
       },
       {
         title: "Team Briefing Circle",
@@ -4493,7 +4576,7 @@
       { name: "Jibraan Kraj" },
       { name: "Mohammad Kota" },
       { name: "Moin" },
-      { name: "Muzzafar Khan" },
+      { name: "Muzafar Ahmad Khan", stravaUrl: "https://www.strava.com/athletes/2001286544" },
       { name: "Muzyy Lala" },
       { name: "Ashiq Bashir" },
       { name: "Faiz Ahmad" },
@@ -5082,10 +5165,9 @@
     document.getElementById("gate-back-btn").addEventListener("click", () => setView("public"));
 
     // =========================================================================
-    // 7. PUBLIC TOMORROW'S PROGRAM RENDERER (SIMPLE TEXT + ONE STRUCTURED BOX)
+    // 7. PUBLIC TOMORROW'S PROGRAM RENDERER (MINIMAL CORNER-LIT BOX, NO CLUTTER TEXT)
     // =========================================================================
     const programContainer = document.getElementById("program-container");
-    const programStatusDate = document.getElementById("program-status-date");
 
     function createProgramCornerNodes() {
       const bar = document.createElement("div");
@@ -5107,29 +5189,18 @@
       const inner = document.createElement("div");
       inner.className = "program-minimal-inner";
 
-      const head = document.createElement("div");
-      head.className = "program-alert-main-head";
-      head.innerHTML = `
-        <span class="alert-day-pill">${escapeHtml(getRelativeDayLabel(item.programDate))}</span>
-        <span class="font-mono" style="color:var(--ink-secondary);font-weight:500;">${escapeHtml(formatDisplayDate(item.programDate))}</span>
-      `;
-
       const body = document.createElement("div");
       body.className = "program-body";
-      // Preserves exact multiline text verbatim (no HTML parsing, no trimming, no coach name or copy clutter)
+      // Preserves exact multiline text verbatim (no header pill, date bar, or copy clutter)
       body.textContent = item.content;
 
-      inner.append(head, body);
+      inner.append(body);
       box.append(...createProgramCornerNodes(), inner);
       return box;
     }
 
     function renderPublicProgram() {
-      programStatusDate.textContent = formatDisplayDate(getOffsetDate(1));
-
       if (state.announcementsLoading) {
-        const loadingDate = programContainer.querySelector(".alert-date-display");
-        if (loadingDate) loadingDate.textContent = formatDisplayDate(getOffsetDate(1));
         return;
       }
 
@@ -5154,18 +5225,14 @@
 
       if (!activeItem) {
         programContainer.innerHTML = `
-          <div class="program-alert-box">
+          <div class="program-alert-box is-empty-box">
             <span class="program-corner-light tl" aria-hidden="true"></span>
             <span class="program-corner-light tr" aria-hidden="true"></span>
             <span class="program-corner-light br" aria-hidden="true"></span>
             <span class="program-corner-light bl" aria-hidden="true"></span>
             <div class="program-alert-bar" aria-hidden="true"></div>
             <div class="program-minimal-inner">
-              <div class="program-alert-main-head">
-                <span class="alert-day-pill">Tomorrow</span>
-                <span class="font-mono" style="color:var(--ink-secondary);font-weight:500;">${escapeHtml(formatDisplayDate(getOffsetDate(1)))}</span>
-              </div>
-              <div class="program-body" style="color:var(--ink-muted);">No announcement posted yet. Check back soon for tomorrow's route and time.</div>
+              <div class="program-body"></div>
             </div>
           </div>
         `;
@@ -5203,7 +5270,7 @@
       btn.setAttribute("aria-label", `Inspect photo: ${item.title}`);
       btn.innerHTML = `
         <div class="gallery-thumb">
-          <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" data-fallback="${escapeHtml(item.title)}" loading="lazy" />
+          <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" data-fallback="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
           <span class="gallery-zoom-badge" aria-hidden="true">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="15 3 21 3 21 9" />
@@ -5227,9 +5294,9 @@
 
     function renderHomeTeaser() {
       const previewConfig = [
-        { item: GALLERY_ITEMS[1], pos: "center 35%" }, // Snow Ridge Ascent (gilmargselfestick.jpeg)
-        { item: GALLERY_ITEMS[2], pos: "center 32%" }, // Pine Forest Trail Crew (santaripic.jpeg)
-        { item: GALLERY_ITEMS[3], pos: "center 40%" }  // Team Briefing Circle (team-01.jpeg)
+        { item: GALLERY_ITEMS[1], pos: "center 38%" }, // Alpine Lake Lookout (lake-lookout.jpeg)
+        { item: GALLERY_ITEMS[2], pos: "center 42%" }, // Glacier Tarn Team (glacier-lake-crew.jpeg)
+        { item: GALLERY_ITEMS[3], pos: "center 38%" }  // Mountain River Halt (river-rest.jpeg)
       ];
       homeTeaser.innerHTML = "";
       previewConfig.forEach(({ item, pos }, idx) => {
@@ -5240,7 +5307,7 @@
         card.setAttribute("aria-label", `Inspect photo: ${item.title}`);
         card.innerHTML = `
           <div class="teaser-thumb">
-            <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" style="object-position:${pos};" data-fallback="${escapeHtml(item.title)}" loading="lazy" />
+            <img class="safe-img" src="${item.image}" alt="${escapeHtml(item.title)}" style="object-position:${pos};" data-fallback="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
             <span class="gallery-zoom-badge" aria-hidden="true">
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 3 21 3 21 9" />
@@ -5282,7 +5349,7 @@
 
       restItems.forEach((item, rIdx) => {
         const fullIdx = items.indexOf(item);
-        galleryGrid.appendChild(createGalleryCard(item, fullIdx, items, false, (rIdx + 1) * 65));
+        galleryGrid.appendChild(createGalleryCard(item, fullIdx, items, false, Math.min((rIdx + 1) * 35, 350)));
       });
 
       wireSafeImages(trekPhotosPage);
@@ -5937,7 +6004,7 @@
               <span class="member-index">${String(entry.number).padStart(2, "0")}</span>
             </div>
             <h3 class="member-name">${escapeHtml(entry.name)}</h3>
-            ${stravaBadge ? `<div style="position:relative;z-index:1;">${stravaBadge}</div>` : ""}
+            ${stravaBadge ? `<div class="member-card-foot">${stravaBadge}</div>` : ""}
           </article>
         `;
       }).join("");
@@ -6449,7 +6516,7 @@ void main(){
         const drawU = where(drawProgram, ["uState", "uShadow", "uTexel", "uPx", "uResolution", "uTime", "uInset", "uTile", "uShadowOff", "uHasShadow"]);
         const spriteU = where(spriteProgram, ["uState", "uTexel", "uPx", "uChar", "uLocal", "uSize", "uPivot", "uRect", "uAtlas", "uCanvas", "uSub", "uShadowPass"]);
 
-        const grid = 256;
+        const grid = 192;
         const makeTarget = (w, h, half16) => {
           const tex = gl.createTexture();
           gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -6776,7 +6843,7 @@ void main(){
           drop(cssW * (0.15 + 0.7 * Math.random()), cssH * (0.15 + 0.7 * Math.random()), 0.04 + 0.04 * Math.random(), cssH * 0.03);
           if (i % 3 === 2) stepOnce(STEP, false);
         }
-        for (let i = 0; i < 48; i++) stepOnce(STEP, !reducedMq.matches);
+        for (let i = 0; i < 12; i++) stepOnce(STEP, !reducedMq.matches);
         paint();
         syncRun();
       }
